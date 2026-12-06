@@ -24,7 +24,9 @@ def client_program():
     host = socket.gethostbyname(socket.gethostname())  # as both codes are running on same pc
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.connect(("8.8.8.8", 80))
-    host = s.getsockname()[0]
+    # s.connect(("100.70.52.174",80))
+    # host = s.getsockname()[0]
+    host = "100.70.52.174"
     s.close()
     port = 5000  # socket server port number
 
