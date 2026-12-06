@@ -2,6 +2,7 @@ import threading
 import pygame
 import socket
 import sys
+import random
 
 name = "test"
 posx = 300
@@ -25,6 +26,9 @@ def GameThread():
     colorRect2 = (shapeColorOver)
     global posx 
     global posy 
+    global colObjPosY
+    global spawn
+    spawn = True
     while playing:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -32,13 +36,20 @@ def GameThread():
                 sys.exit()
 
         screen.fill(background)
-        rect1.center = (posx, posy)
+        rect1.center = (posx, posy) #player rect
         collision = rect1.colliderect(rect2)
         pygame.draw.rect(screen, colorRect, rect1)
+        if spawn:
+            colObjPosY = 0
+            rect2.center = (random.randint(0,screen_width) , colObjPosY)
+            spawn = False
+
         if collision:
             pygame.draw.rect(screen, colorRect2, rect2, 6, 1)
+            spawn = True
         else:
             pygame.draw.rect(screen, colorRect, rect2, 6, 1)
+            colObjPosY-=1
         pygame.display.update()
         fps.tick(60)
 
